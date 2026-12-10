@@ -63,7 +63,7 @@ pub fn align_sequences_wfa(seq1: &str, seq2: &str) -> Result<SequenceQV> {
     // Configure alignment settings
     aligner.set_alignment_scope(AlignmentScope::Alignment);
     aligner.set_alignment_span(AlignmentSpan::End2End);
-    aligner.set_heuristic(&HeuristicStrategy::None);
+    aligner.set_heuristic(Some(&HeuristicStrategy::None));
     
     // Perform alignment
     let status = aligner.align(seq1.as_bytes(), seq2.as_bytes());
